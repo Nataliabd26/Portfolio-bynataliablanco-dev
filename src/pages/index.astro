@@ -1,16 +1,1348 @@
 ---
+// Importo los estilos globales y las variables de diseño del portfolio
+import '../styles/global.css';
+
+// Carpetas principales del menú lateral izquierdo (estilo Finder)
+const sidebarFolders = [
+  { id: 'desktop', label: 'Desktop' },
+  { id: 'documents', label: 'Documents' },
+  { id: 'pictures', label: 'Pictures' },
+  { id: 'downloads', label: 'Downloads' },
+];
+
+// Carpetas que aparecen dentro de Desktop
+const desktopFolders = [
+  { id: 'sobre-mi', title: 'Sobre mí' },
+  { id: 'trayectoria', title: 'Trayectoria' },
+  { id: 'capacidades', title: 'Capacidades' },
+  { id: 'certificaciones', title: 'Certificaciones' },
+  { id: 'proyectos', title: 'Proyectos' },
+];
+
+// Datos personales y vías de contacto
+const personalData = [
+  { icon: '📍', label: 'Ubicación', value: 'Novés, Toledo', href: null },
+  { icon: '☎️', label: 'Teléfono', value: '658898251', href: 'tel:658898251' },
+  { icon: '✉️', label: 'Correo', value: 'nataliabd2602@gmail.com', href: 'mailto:nataliabd2602@gmail.com' },
+];
+
+// Enlaces a mis perfiles externos
+const socialLinks = [
+  {
+    name: 'LinkedIn',
+    handle: 'linkedin.com/in/nblancodiaz',
+    url: 'https://www.linkedin.com/in/nblancodiaz/',
+    icon: '🔗',
+    bgClass: 'bg-[#ece6ff] hover:bg-[#f9d5e5]',
+  },
+  {
+    name: 'GitHub',
+    handle: 'github.com/Nataliabd26',
+    url: 'https://github.com/Nataliabd26',
+    icon: '✦',
+    bgClass: 'bg-[#f9d5e5] hover:bg-[#ece6ff]',
+  },
+];
+
+// Filas emparejadas de experiencia y educación para mantener la misma altura en escritorio
+const timelineRows = [
+  {
+    experiencia: {
+      titulo: 'Técnica en Data & IA',
+      etiqueta: 'Data Stage',
+      subtitulo: 'Inetum (Prácticas)',
+      puntos: [
+        'Desarrollo y mantenimiento de procesos ETL con Pentaho Data Integration.',
+        'Gestión y optimización de consultas SQL sobre Oracle 12c y MySQL.',
+        'Soporte en la automatización de procesos mediante Jenkins y Power BI.',
+      ],
+    },
+    educacion: {
+      titulo: 'Técnico Superior en DAW',
+      subtitulo: 'IES Julio Verne (Bargas, Toledo) • (2025-2026)',
+      detalle:
+        'Formación profesional oficial de grado superior orientada a la ingeniería de software web. Capacitación integral en el diseño, desarrollo y despliegue de aplicaciones y servicios digitales, abarcando tanto el desarrollo visual (Front-End) como la lógica de negocio y servidores (Back-End).',
+    },
+  },
+  {
+    experiencia: {
+      titulo: 'Desarrolladora Android',
+      etiqueta: 'Mobile Stage',
+      subtitulo: 'IES Julio Verne (Prácticas)',
+      puntos: [
+        'Diseño y desarrollo de una aplicación móvil nativa para la gestión interna del centro educativo.',
+        'Implementación de módulos críticos: control de horarios de profesores y sistema automatizado de partes de incidencias.',
+        'Modelado de la base de datos local y sincronización de flujos de datos según el rol del usuario.',
+      ],
+    },
+    educacion: {
+      titulo: 'Técnico Superior en DAM',
+      subtitulo: 'IES Julio Verne (Bargas, Toledo) • (2023-2025)',
+      detalle:
+        'Formación técnica enfocada en la creación, diseño e implementación de software robusto para diversos entornos y sistemas operativos. Especialista en la construcción de interfaces intuitivas y lógica de negocio escalable, con un fuerte enfoque en la programación orientada a objetos y la gestión de bases de datos.',
+    },
+  },
+  {
+    experiencia: {
+      titulo: 'Operadora de Logística',
+      etiqueta: 'Automatización',
+      subtitulo: 'Laboratorios Indas / Joma Sport',
+      puntos: [
+        'Gestión de procesos logísticos en líneas de producción automatizadas.',
+        'Manejo de sistemas digitales de inventario y preparación de pedidos.',
+        'Control de stock y verificación de la trazabilidad en alta productividad.',
+      ],
+    },
+    educacion: {
+      titulo: 'Grado en Ingeniería Informática (1º y 2º)',
+      subtitulo: 'UCLM - Universidad de Castilla-La Mancha • (2019-2022)',
+      detalle:
+        'Sólida base en fundamentos matemáticos, estructuras de datos, arquitectura de computadores y metodologías de desarrollo. Formación orientada a la resolución de problemas lógicos, el diseño de software y la optimización de sistemas.',
+    },
+  },
+];
+
+// Bloques de capacidades técnicas organizadas en dos columnas por fila
+const capabilityRows = [
+  {
+    left: {
+      icon: '⟨/⟩',
+      title: 'Lenguajes de Programación',
+      badgeBg: 'bg-[#f9d5e5]',
+      items: ['Java', 'Kotlin', 'JavaScript', 'PHP', 'Python', 'SQL', 'C#', 'Node.js'],
+    },
+    right: {
+      icon: '🌐',
+      title: 'Desarrollo Web / Frontend',
+      badgeBg: 'bg-[#ece6ff]',
+      items: ['Angular', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    },
+  },
+  {
+    left: {
+      icon: '🗄️',
+      title: 'Bases de Datos & Almacenamiento',
+      badgeBg: 'bg-[#ece6ff]',
+      items: ['Oracle', 'MySQL', 'PostgreSQL', 'DWH / DMs'],
+    },
+    right: {
+      icon: '🛠️',
+      title: 'Herramientas & Tecnologías',
+      badgeBg: 'bg-[#f9d5e5]',
+      items: ['Pentaho Data Integration (PDI)', 'Power BI', 'Android Studio', 'Blender', 'Figma'],
+    },
+  },
+  {
+    left: {
+      icon: '☁️',
+      title: 'DevOps & Cloud',
+      badgeBg: 'bg-[#f9d5e5]',
+      items: ['Jenkins', 'Docker', 'Git / GitHub', 'Oracle Cloud'],
+    },
+    right: {
+      icon: '📱',
+      title: 'Desarrollo Móvil & Multimedia',
+      badgeBg: 'bg-[#ece6ff]',
+      items: ['Android', 'Kotlin', 'Unity'],
+    },
+  },
+];
+
+// Otras herramientas y sistemas operativos con los que trabajo
+const otherTools = {
+  auth: 'SSOO (Autenticación y Autorización)',
+  systems: ['Windows', 'Linux', 'macOS'],
+};
+
+// Certificaciones repartidas en dos columnas
+const certificationsLeft = [
+  'Fundamentos de Python I & II – Cisco Academy',
+  'Quantum Programming Foundations – QANSWER',
+  'Programa de Inteligencia Artificial – Cámara de Comercio',
+  'Impresión 3D y Competencias Digitales – Cámara de Comercio',
+  'Big Data – OpenWebinars',
+  'Scrum técnico - OpenWebinars',
+  'Shell en Linux - OpenWebinars',
+];
+
+const certificationsRight = [
+  'Certificación Oficial Inglés – Aptis (British Council)',
+  'Idioma Español – Nativo',
+];
+
+// Fases de proyectos: alimentan tanto la sección "Proyectos" como la galería de "Pictures"
+const projectPhases = [
+  {
+    id: 'fase-01',
+    tabLabel: 'FASE 01: AUTOZEN MÓVIL (DAM)',
+    badges: ['ANDROID NATIVO', 'ARQUITECTURA MVVM'],
+    titulo: 'Plataforma de Gestión de Alquiler de Vehículos',
+    descripcion:
+      'Desarrollo completo de una aplicación nativa orientada a la administración punta a punta de flotas y reservas de vehículos. El núcleo funcional delegaba las validaciones críticas temporales directamente en el cliente (como el bloqueo de cancelaciones reactivas basadas en la API de calendario de Java), orquestando un robusto control de acceso basado en roles (RBAC).',
+    resumenBreve:
+      'App Android nativa para alquiler de vehículos y gestión de flotas con control por roles (RBAC), validaciones de reservas y respaldo en PHP + MySQL.',
+    stack: ['Android Studio', 'Java / Kotlin', 'PHP', 'MySQL (InnoDB Engine)', 'Volley API', 'Glide (Async Images)'],
+    bloqueTitulo: 'FLUJO DE NEGOCIO HUMANO',
+    bloqueTexto:
+      'Gestión acoplada basada en 4 roles interactivos: Cliente, Asesor Operativo (soporte manual vía correo electrónico), Gestor de Filial y Administrador General.',
+    resumenTitulo: 'CLIENTE · ASESOR · GESTOR · ADMIN',
+    resumenSub: 'Volley Request / HTTP Thread',
+    resumenPie: 'Validaciones locales de reserva ejecutadas vía Java Calendar.',
+    repoUrl: 'https://github.com/Nataliabd26/AutoZen-mobileapp',
+    galleryBadge: 'AutoZen Móvil (DAM) · Fig. 1 – Fig. 4',
+    galleryTitle: 'Vistas de la aplicación por rol de usuario',
+    gallery: [
+      {
+        src: '/Fig1.png',
+        label: 'Fig. 1',
+        title: 'Perfil Cliente',
+        caption: 'Inicio de sesión, catálogo de vehículos disponibles y menú lateral de usuario.',
+      },
+      {
+        src: '/Fig2.png',
+        label: 'Fig. 2',
+        title: 'Administrador de Filial',
+        caption: 'Panel de trabajadores y navegación filtrada para gestión de vehículos y reservas.',
+      },
+      {
+        src: '/Fig3.png',
+        label: 'Fig. 3',
+        title: 'Asesor',
+        caption: 'Acceso de asesor con bandeja de entrada para atención y seguimiento de consultas.',
+      },
+      {
+        src: '/Fig4.png',
+        label: 'Fig. 4',
+        title: 'Administrador',
+        caption: 'Vista administrativa global con gestión de trabajadores, filiales, vehículos y reservas.',
+      },
+    ],
+  },
+  {
+    id: 'fase-02',
+    tabLabel: 'FASE 02: AUTOZEN WEB + IA (DAW)',
+    badges: ['SPA (WEB)', 'INTEGRACIÓN GENAI', 'CLEAN ARCHITECTURE'],
+    titulo: 'Reingeniería Web Ecoeficiente y Automatizada',
+    descripcion:
+      'Migración disruptiva hacia un ecosistema web desacoplado y reactivo de página única (SPA). El backend fue blindado con lógica relacional estricta capaz de mutar la interfaz en tiempo real (como la inhabilitación del método de pago Bizum para transacciones superiores a 1.000€ o el bloqueo visual en modo "Solo Lectura" de contratos ya liquidados). Además, cuenta con mecanismos de tolerancia a fallos mediante interceptores de imágenes en el frontend.',
+    resumenBreve:
+      'Evolución a aplicación web SPA con reglas de negocio en backend, control de estados y soporte cognitivo integrado con Gemini.',
+    stack: ['Vanilla JavaScript (ES6+)', 'PHP (PDO Object-Oriented)', 'MySQL (InnoDB Engine)', 'API de Gemini (Google AI)', 'Tailwind CSS'],
+    bloqueTitulo: 'AUTOMATIZACIÓN E INTELIGENCIA COGNITIVA',
+    bloqueTexto:
+      'Sustitución de los antiguos cuellos de botella de soporte manual por un Chatbot inteligente y asíncrono con almacenamiento efímero que procesa, asesora y responde en tiempo real a las consultas de los usuarios.',
+    resumenTitulo: 'SOPORTE COGNITIVO IA',
+    resumenSub: 'Generando respuesta con Gemini...',
+    resumenPie: 'Control antimutación de datos y renderizado dinámico en Vanilla ES6.',
+    repoUrl: 'https://github.com/Nataliabd26/AutoZenWeb',
+    galleryBadge: 'AutoZen Web + IA (DAW) · Fig. 1 – Fig. 7',
+    galleryTitle: 'Capturas de la SPA, soporte con IA y backoffice por roles',
+    gallery: [
+      {
+        src: '/Fig1-web.png',
+        label: 'Fig. 1',
+        title: 'Inicio y Buscador SPA',
+        caption: 'Cabecera principal, buscador por ubicación, transmisión y fechas, y propuesta de valor de AutoZen.',
+      },
+      {
+        src: '/Fig2-web.png',
+        label: 'Fig. 2',
+        title: 'Catálogo y Filiales',
+        caption: 'Selección de vehículos en memoria y sedes en Madrid, Barcelona y Sevilla.',
+      },
+      {
+        src: '/Fig3-web.png',
+        label: 'Fig. 3',
+        title: 'Filiales y Pie Web',
+        caption: 'Detalle de sucursales, contacto y pie de página de la aplicación web.',
+      },
+      {
+        src: '/Fig4-web.png',
+        label: 'Fig. 4',
+        title: 'Asistente Zenny (IA)',
+        caption: 'Chat flotante efímero conectado a la API de Gemini integrado en la vista del cliente.',
+      },
+      {
+        src: '/Fig5-web.png',
+        label: 'Fig. 5',
+        title: 'Finalizar Reserva',
+        caption: 'Selector de fechas con flatpickr y validación de disponibilidad y método de pago.',
+      },
+      {
+        src: '/Fig6-web.png',
+        label: 'Fig. 6',
+        title: 'Gestión de Flota (Filial)',
+        caption: 'Panel del trabajador de filial con aislamiento territorial de vehículos por sede.',
+      },
+      {
+        src: '/Fig7-web.png',
+        label: 'Fig. 7',
+        title: 'Gestión de Filiales (Admin)',
+        caption: 'Panel del administrador global para administrar sucursales, altas y acciones rápidas.',
+      },
+    ],
+  },
+  {
+    id: 'fase-03',
+    tabLabel: 'FASE 03: EQUILIBRIO (FULL-STACK)',
+    badges: ['NODE.JS & EXPRESS', 'SQLITE & JWT', 'CRUD COMPLETO'],
+    titulo: 'Equilibrio: Planificador Sincrónico de Productividad y Bienestar',
+    descripcion:
+      'Aplicación web Full-Stack diseñada bajo una arquitectura desacoplada enfocada en equilibrar las tareas diarias de rendimiento operativo con el registro consciente de la salud emocional. Cuenta con autenticación de usuarios mediante JWT y cookies httpOnly, aislamiento de datos por usuario en SQLite (`better-sqlite3`), inserción rápida de tareas y notas, y edición o borrado directo en cada tarjeta.',
+    resumenBreve:
+      'Planificador Full-Stack con Node.js, Express, SQLite y JWT para combinar organización diaria y bienestar emocional con aislamiento por usuario.',
+    stack: ['Node.js', 'Express', 'SQLite (better-sqlite3)', 'JWT & Cookies', 'Vanilla JS (ES6+)', 'CSS3'],
+    bloqueTitulo: 'AISLAMIENTO DE DATOS Y FLUJO DIRECTO',
+    bloqueTexto:
+      'Cada usuario trabaja con su propio espacio privado (`usuario_id`) y gestiona sus registros de agenda y diario emocional directamente desde la vista personal, con edición y borrado por tarjeta.',
+    resumenTitulo: 'Express HTTP Endpoints · equilibrio.db',
+    resumenSub: 'GET /api/todo · POST /api/planes · POST /api/emociones · PUT /api/actualizar/:tipo/:id · DELETE /api/eliminar/:tipo/:id',
+    resumenPie: 'Sesiones autenticadas con JWT, persistencia en SQLite y gestión directa de registros.',
+    repoUrl: 'https://github.com/Nataliabd26/Equilibrio',
+    galleryBadge: 'Equilibrio (Full-Stack) · Fig. 1 – Fig. 4',
+    galleryTitle: 'Capturas de acceso, espacio personal y gestión de registros',
+    gallery: [
+      {
+        src: '/Eq1.png',
+        label: 'Fig. 1',
+        title: 'Acceso y Bienvenida',
+        caption: 'Pantalla de inicio y acceso a la cuenta con estética minimalista en tonos cálidos y verde agua.',
+      },
+      {
+        src: '/Eq2.png',
+        label: 'Fig. 2',
+        title: 'Espacio Personal',
+        caption: 'Resumen de tareas en agenda, último estado emocional, acceso rápido a insertar y columnas de agenda y diario.',
+      },
+      {
+        src: '/Eq3.png',
+        label: 'Fig. 3',
+        title: 'Inserción de Registros',
+        caption: 'Formulario para añadir nuevas tareas o notas al diario emocional vinculadas al usuario autenticado.',
+      },
+      {
+        src: '/Eq4.png',
+        label: 'Fig. 4',
+        title: 'Edición y Eliminación',
+        caption: 'Acciones de edición y borrado sobre cada registro manteniendo el aislamiento de datos por cuenta.',
+      },
+    ],
+  },
+];
+
+// Colores principales de la estética visual del portfolio
+const aestheticSwatches = [
+  { name: 'Rosa Chicle', hex: '#f9d5e5', bg: 'bg-[#f9d5e5]' },
+  { name: 'Lavanda Pastel', hex: '#ece6ff', bg: 'bg-[#ece6ff]' },
+  { name: 'Crema Nube', hex: '#fff7fa', bg: 'bg-[#fff7fa]' },
+  { name: 'Melocotón Suave', hex: '#ffe8d6', bg: 'bg-[#ffe8d6]' },
+  { name: 'Tinta Ciruela', hex: '#23152c', bg: 'bg-[#23152c]' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Natalia Blanco Díaz — Portfolio Aesthetic</title>
+    <!-- Cargo Alpine.js para controlar las vistas y pestañas sin recargar la página -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  </head>
+  <body class="aesthetic-sparkle min-h-dvh w-full flex flex-col justify-center items-center px-2.5 py-3 sm:px-4 sm:py-4 lg:px-5 lg:py-4">
+    <!-- Contenedor amplio adaptable al dispositivo y navegador para mantener la ventana uniforme -->
+    <div
+      class="relative z-10 w-full max-w-[97vw] my-auto"
+      x-data="{
+        activeFolder: 'welcome',
+        activeSection: null,
+        activePhase: 'fase-01',
+        mobileMenuOpen: false,
+        openSection(sec) {
+          this.activeFolder = 'desktop';
+          this.activeSection = sec;
+          this.mobileMenuOpen = false;
+        },
+        openDesktopRoot() {
+          this.activeFolder = 'desktop';
+          this.activeSection = null;
+          this.mobileMenuOpen = false;
+        },
+        openWelcome() {
+          this.activeFolder = 'welcome';
+          this.activeSection = null;
+          this.mobileMenuOpen = false;
+        },
+        selectSidebar(folderId) {
+          this.activeFolder = folderId;
+          if (folderId === 'desktop') {
+            this.activeSection = null;
+          }
+          this.mobileMenuOpen = false;
+        }
+      }"
+    >
+      <!-- Cabecera superior con botón de inicio y menú móvil -->
+      <header class="mb-2.5 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          @click="openWelcome()"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-[#23152c] bg-[#f9d5e5] px-4 py-1.5 text-sm 2xl:text-base font-extrabold text-[#23152c] shadow-[3px_3px_0_#23152c] transition hover:-translate-y-0.5 cursor-pointer"
+        >
+          <span>✦</span>
+          <span>natalia blanco díaz</span>
+        </button>
+
+        <!-- Botón desplegable para pantallas móviles y tablets -->
+        <button
+          type="button"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          :aria-expanded="mobileMenuOpen.toString()"
+          aria-label="Abrir o cerrar menú de carpetas"
+          class="lg:hidden inline-flex items-center gap-2 rounded-xl border-2 border-[#23152c] bg-[#fff7fa] px-3.5 py-2 text-sm font-bold text-[#23152c] shadow-[3px_3px_0_#23152c]"
+        >
+          <span x-text="mobileMenuOpen ? '✕ Cerrar' : '☰ Carpetas'">☰ Carpetas</span>
+        </button>
+      </header>
+
+      <!-- Menú desplegable móvil con Lugares y carpetas de Desktop -->
+      <div
+        x-show="mobileMenuOpen"
+        x-transition
+        @click.outside="mobileMenuOpen = false"
+        class="lg:hidden mb-4 rounded-2xl border-2 border-[#23152c] bg-[#fff7fa] p-3 text-[#23152c] shadow-[4px_4px_0_#f48fb1]"
+      >
+        <p class="px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#5b4669]">Lugares</p>
+        <ul class="flex flex-col gap-1 mb-2">
+          {sidebarFolders.map((f) => (
+            <li>
+              <button
+                type="button"
+                @click={`selectSidebar('${f.id}')`}
+                class="w-full text-left flex items-center justify-between rounded-xl px-3 py-2 text-sm font-bold hover:bg-[#f9d5e5] transition"
+              >
+                <span>{f.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <p class="px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#5b4669]">Carpetas de Desktop</p>
+        <ul class="flex flex-col gap-1">
+          {desktopFolders.map((sec) => (
+            <li>
+              <button
+                type="button"
+                @click={`openSection('${sec.id}')`}
+                class="w-full text-left flex items-center justify-between rounded-xl px-3 py-2 text-sm font-bold hover:bg-[#ece6ff] transition"
+              >
+                <span>✧ {sec.title}</span>
+                <span class="text-xs opacity-60">→</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Ventana principal estilo Finder: altura fija en escritorio para que nunca cambie de tamaño entre secciones -->
+      <main class="cute-window w-full overflow-hidden flex flex-col min-h-[calc(100dvh-4.5rem)] lg:h-[calc(100dvh-5.25rem)]">
+        <!-- Barra superior de la ventana con círculos decorativos y ruta actual -->
+        <div class="cute-window-bar shrink-0 flex items-center justify-between px-4 py-3 sm:px-7 2xl:px-8">
+          <div class="flex items-center gap-2 text-xs sm:text-sm 2xl:text-base font-bold tracking-wide min-w-0">
+            <span class="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-[#23152c] bg-[#f9d5e5]"></span>
+            <span class="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-[#23152c] bg-[#ffe8d6]"></span>
+            <span class="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-[#23152c] bg-[#c9c2f5]"></span>
+            <span class="ml-2 truncate">
+              files://natalia-blanco/<span x-text="activeFolder === 'welcome' ? 'guia-bienvenida.txt' : (activeFolder === 'desktop' && activeSection ? `Desktop/${activeSection}` : activeFolder.charAt(0).toUpperCase() + activeFolder.slice(1))">guia-bienvenida.txt</span>
+            </span>
+          </div>
+          <button
+            type="button"
+            @click="openDesktopRoot()"
+            class="shrink-0 rounded-full bg-[#f9d5e5] px-3 py-0.5 2xl:px-4 2xl:py-1 text-xs 2xl:text-sm font-extrabold text-[#23152c] border border-[#23152c] hover:bg-[#ece6ff] transition cursor-pointer"
+          >
+            ✦ Ver carpetas Desktop
+          </button>
+        </div>
+
+        <!-- Cuerpo de la ventana dividido en barra lateral fija y zona de contenido con scroll propio -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0 overflow-hidden">
+          <!-- Columna izquierda: Lugares -->
+          <aside class="hidden lg:flex lg:flex-col border-r-2 border-[#23152c] bg-[#f9d5e5]/75 p-5 sm:p-6 2xl:p-8 lg:col-span-3 overflow-y-auto">
+            <p class="mb-3 text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#5b4669]">
+              Lugares
+            </p>
+            <ul class="space-y-2 text-sm 2xl:text-base font-bold">
+              {sidebarFolders.map((folder) => (
+                <li>
+                  <button
+                    type="button"
+                    @click={`selectSidebar('${folder.id}')`}
+                    :class={`activeFolder === '${folder.id}' ? 'border-[#23152c] bg-[#fff7fa] shadow-[3px_3px_0_#23152c]' : 'border-transparent hover:border-[#23152c] hover:bg-[#fff7fa]/70'`}
+                    class="w-full flex items-center justify-between rounded-xl border-2 px-3.5 py-2.5 2xl:px-4 2xl:py-3 text-[#23152c] transition cursor-pointer"
+                  >
+                    <span class="flex items-center gap-2.5">
+                      {folder.id === 'desktop' && (
+                        <svg class="w-4 h-4 2xl:w-5 2xl:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                          <line x1="2.5" y1="9.5" x2="21.5" y2="9.5" />
+                          <line x1="7" y1="16" x2="17" y2="16" />
+                        </svg>
+                      )}
+                      {folder.id === 'documents' && (
+                        <svg class="w-4 h-4 2xl:w-5 2xl:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                          <polyline points="14 3 14 8 19 8" />
+                        </svg>
+                      )}
+                      {folder.id === 'pictures' && (
+                        <svg class="w-4 h-4 2xl:w-5 2xl:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                          <circle cx="8.5" cy="9.5" r="1.5" />
+                          <path d="M21 15l-5-5L5 20" />
+                        </svg>
+                      )}
+                      {folder.id === 'downloads' && (
+                        <svg class="w-4 h-4 2xl:w-5 2xl:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" />
+                          <line x1="12" y1="8" x2="12" y2="15" />
+                          <polyline points="8.5 11.5 12 15 15.5 11.5" />
+                        </svg>
+                      )}
+                      <span>{folder.label}</span>
+                    </span>
+                    <span class="text-xs opacity-70">→</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          <!-- Área de contenido principal con scroll interno para que la ventana no crezca ni encoja -->
+          <div class="p-5 sm:p-8 lg:p-10 2xl:p-12 lg:col-span-9 flex flex-col justify-between min-h-0 overflow-y-auto">
+            <div>
+              <!-- VISTA INICIAL: GUÍA DE BIENVENIDA -->
+              <section x-show="activeFolder === 'welcome'" x-cloak class="w-full space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#f9d5e5]">
+                      ✦ Guía de bienvenida
+                    </span>
+                    <h1 class="mt-3 text-2xl sm:text-3xl 2xl:text-4xl font-black tracking-tight text-[#23152c]">
+                      Natalia Blanco Díaz
+                    </h1>
+                    <p class="mt-1.5 text-xs sm:text-sm 2xl:text-base text-[#5b4669]">
+                      Te doy la bienvenida a mi portfolio, aquí te cuento acerca de mi experiencia, trayectoria, capacidades, etc.
+                    </p>
+                  </div>
+                  <span class="text-xs 2xl:text-sm font-bold text-[#5b4669]">guia-bienvenida.txt</span>
+                </div>
+
+                <!-- Instrucciones básicas de navegación -->
+                <div class="cute-card p-5 sm:p-6 2xl:p-7 space-y-3 text-xs sm:text-sm 2xl:text-base leading-relaxed text-[#5b4669]">
+                  <p>
+                    Para poder visualizar la sección que te interese tienes que clicar en <strong class="text-[#23152c]">“Desktop”</strong>. Una vez hecho eso, te aparecerá la información documentada.
+                  </p>
+                  <p>
+                    Si quieres volver a la vista inicial, haz clic en <strong class="text-[#23152c]">“natalia blanco díaz”</strong> arriba a la izquierda.
+                  </p>
+                  <p>
+                    Espero que te guste la experiencia y que disfrutes de la estética de este portfolio.
+                  </p>
+                </div>
+
+                <!-- Descripción de los apartados del menú izquierdo -->
+                <div class="cute-card p-5 sm:p-6 2xl:p-7">
+                  <p class="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#5b4669] mb-3.5">
+                    ✦ Qué contiene cada lugar (menú izquierdo)
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm 2xl:text-base text-[#5b4669]">
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#f9d5e5]/55 p-3.5">
+                      <p class="font-black text-[#23152c]">Desktop</p>
+                      <p class="mt-1 leading-snug">Contiene 5 secciones principales con toda la información detallada del perfil.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#ece6ff]/65 p-3.5">
+                      <p class="font-black text-[#23152c]">Documents</p>
+                      <p class="mt-1 leading-snug">Descarga directa de mi CV en PDF y resumen rápido del perfil.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#ece6ff]/65 p-3.5">
+                      <p class="font-black text-[#23152c]">Pictures</p>
+                      <p class="mt-1 leading-snug">Muestra visual de la paleta *cute*, capturas por proyecto y tarjetas visuales.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#f9d5e5]/55 p-3.5">
+                      <p class="font-black text-[#23152c]">Downloads</p>
+                      <p class="mt-1 leading-snug">Acceso rápido a descargar el CV, perfiles externos y secciones.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Resumen de las 5 secciones disponibles dentro de Desktop -->
+                <div class="cute-card p-5 sm:p-6 2xl:p-7">
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+                    <p class="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#5b4669]">
+                      ♡ En Desktop tienes 5 secciones
+                    </p>
+                    <button
+                      type="button"
+                      @click="openDesktopRoot()"
+                      class="inline-flex items-center gap-2 rounded-xl border-2 border-[#23152c] bg-[#f9d5e5] px-4 py-1.5 2xl:px-5 2xl:py-2 text-xs sm:text-sm 2xl:text-base font-black text-[#23152c] shadow-[3px_3px_0_#23152c] hover:-translate-y-0.5 transition cursor-pointer"
+                    >
+                      <span>Abrir Desktop</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs 2xl:text-sm text-[#5b4669]">
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] p-3">
+                      <p class="font-black text-[#23152c]">Sobre mí</p>
+                      <p class="mt-1 leading-snug">Quién soy, enfoque y contacto.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] p-3">
+                      <p class="font-black text-[#23152c]">Trayectoria</p>
+                      <p class="mt-1 leading-snug">Experiencia laboral y formación académica.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] p-3">
+                      <p class="font-black text-[#23152c]">Capacidades</p>
+                      <p class="mt-1 leading-snug">Lenguajes, datos, herramientas y sistemas.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] p-3">
+                      <p class="font-black text-[#23152c]">Certificaciones</p>
+                      <p class="mt-1 leading-snug">Titulaciones, cursos oficiales e idiomas.</p>
+                    </div>
+                    <div class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] p-3">
+                      <p class="font-black text-[#23152c]">Proyectos</p>
+                      <p class="mt-1 leading-snug">Evolución de AutoZen Móvil, Web + IA y Equilibrio.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- VISTA DE DESKTOP: ICONOS DE CARPETAS -->
+              <div x-show="activeFolder === 'desktop' && activeSection === null" x-cloak>
+                <div class="mb-8 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                      ✦ Desktop
+                    </h2>
+                    <p class="mt-1 text-xs sm:text-sm 2xl:text-base text-[#5b4669]">
+                      Haz clic en una carpeta para abrir la sección.
+                    </p>
+                  </div>
+                  <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#f9d5e5]">
+                    5 carpetas
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 2xl:gap-10 py-4">
+                  {desktopFolders.map((folder) => (
+                    <button
+                      type="button"
+                      @click={`openSection('${folder.id}')`}
+                      class="group flex flex-col items-center text-center rounded-2xl p-3 2xl:p-4 transition hover:bg-[#f9d5e5]/55 cursor-pointer focus:outline-none"
+                    >
+                      <div class="relative flex items-center justify-center w-20 h-16 sm:w-24 sm:h-20 2xl:w-32 2xl:h-28 transition-transform duration-200 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:drop-shadow-[0_0_14px_rgba(244,143,177,0.65)]">
+                        <img
+                          src="/folder-cute.jpg"
+                          alt={`Carpeta ${folder.title}`}
+                          class="w-full h-full object-contain select-none"
+                        />
+                      </div>
+                      <span class="mt-2.5 inline-block rounded-lg px-2.5 py-0.5 text-xs sm:text-sm 2xl:text-base font-black text-[#23152c] group-hover:bg-[#fff7fa] transition">
+                        {folder.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <!-- BARRA SUPERIOR DE SECCIÓN ABIERTA DENTRO DE DESKTOP -->
+              <div
+                x-show="activeFolder === 'desktop' && activeSection !== null"
+                x-cloak
+                class="mb-6 flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-[#23152c]/15"
+              >
+                <button
+                  type="button"
+                  @click="openDesktopRoot()"
+                  class="inline-flex items-center gap-2 rounded-xl border-2 border-[#23152c] bg-[#f9d5e5] px-3.5 py-1.5 2xl:px-4 2xl:py-2 text-xs 2xl:text-sm font-extrabold text-[#23152c] shadow-[2px_2px_0_#23152c] hover:-translate-y-0.5 transition cursor-pointer"
+                >
+                  <span>←</span>
+                  <span>Volver a carpetas de Desktop</span>
+                </button>
+
+                <span
+                  x-show="activeSection"
+                  x-text="{
+                    'sobre-mi': 'Sobre mí',
+                    'trayectoria': 'Trayectoria',
+                    'capacidades': 'Capacidades',
+                    'certificaciones': 'Certificaciones',
+                    'proyectos': 'Proyectos'
+                  }[activeSection] || ''"
+                  class="rounded-full border-2 border-[#23152c] bg-[#23152c] px-3.5 py-1 2xl:px-4 2xl:py-1.5 text-xs 2xl:text-sm font-extrabold text-[#fff7fa]"
+                ></span>
+              </div>
+
+              <!-- SECCIÓN: SOBRE MÍ -->
+              <section x-show="activeFolder === 'desktop' && activeSection === 'sobre-mi'" x-cloak>
+                <div class="cute-card p-6 sm:p-8 2xl:p-10">
+                  <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold">✦ Sobre mí</span>
+                    <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-bold bg-[#f9d5e5]">DAM · DAW · Ingeniería Informática</span>
+                    <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-bold">Data Engineering</span>
+                  </div>
+
+                  <h2 class="text-2xl sm:text-4xl 2xl:text-5xl font-black tracking-tight text-[#23152c]">
+                    ¡Hola, soy Natalia Blanco Díaz!
+                  </h2>
+                  <p class="mt-4 text-sm sm:text-base 2xl:text-lg leading-relaxed text-[#5b4669]">
+                    Mi trayectoria combina formación en <strong class="text-[#23152c]">DAM Y DAW</strong> y formación básica en <strong class="text-[#23152c]">Ingeniería Informática</strong>, en la cuál tengo finalizados los dos primeros cursos. Mi paso por entornos industriales altamente automatizados y mi experiencia como becaria en el <strong class="text-[#23152c]">Dto. Data &amp; IA</strong> me han dotado de una mentalidad analítica habituada a la arquitectura limpia de procesos y la gestión avanzada de <strong class="text-[#23152c]">bases de datos</strong>. Además, soy comunicativa, resolutiva y tengo facilidad para trabajar en equipo. Me gusta crear productos digitales útiles, claros y con una identidad visual cuidada.
+                  </p>
+
+                  <!-- Subsección de datos personales y enlaces sociales -->
+                  <div class="mt-6 pt-5 border-t-2 border-[#23152c]/15">
+                    <span class="cute-pill inline-flex items-center gap-1.5 px-3.5 py-1 text-xs 2xl:text-sm font-extrabold bg-[#ece6ff]">
+                      <span>✧</span>
+                      <span>Datos personales</span>
+                    </span>
+                    <p class="mt-4 text-sm sm:text-base 2xl:text-lg leading-relaxed text-[#5b4669]">
+                      Desde aquí puedes ponerte en contacto conmigo y visitar mi perfil en las siguientes plataformas:
+                    </p>
+
+                    <ul class="mt-4 space-y-2.5 text-sm 2xl:text-base font-bold text-[#5b4669]">
+                      {personalData.map((dato) => (
+                        <li class="flex items-center gap-2.5">
+                          <span class="text-base 2xl:text-lg leading-none" aria-hidden="true">{dato.icon}</span>
+                          {dato.href ? (
+                            <a
+                              href={dato.href}
+                              class="text-[#5b4669] hover:text-[#23152c] underline decoration-[#f48fb1] decoration-2 underline-offset-4 transition"
+                            >
+                              {dato.value}
+                            </a>
+                          ) : (
+                            <span>{dato.value}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div class="mt-5 flex flex-wrap gap-3">
+                      {socialLinks.map((social) => (
+                        <a
+                          href={social.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class={`inline-flex items-center gap-2 rounded-xl border-2 border-[#23152c] px-4 py-2 2xl:px-5 2xl:py-2.5 text-xs sm:text-sm 2xl:text-base font-black text-[#23152c] shadow-[3px_3px_0_#23152c] transition hover:-translate-y-0.5 ${social.bgClass}`}
+                        >
+                          <span>{social.icon}</span>
+                          <span>{social.name}</span>
+                          <span class="text-xs 2xl:text-sm font-bold text-[#5b4669]">({social.handle})</span>
+                          <span>↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SECCIÓN: TRAYECTORIA -->
+              <section x-show="activeFolder === 'desktop' && activeSection === 'trayectoria'" x-cloak>
+                <div class="mb-6">
+                  <h2 class="text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                    Experiencia y Formación
+                  </h2>
+                </div>
+
+                <!-- Encabezados de columnas en pantallas grandes -->
+                <div class="hidden lg:grid lg:grid-cols-2 gap-6 mb-4">
+                  <div>
+                    <h3 class="inline-flex items-center gap-2 rounded-full border-2 border-[#23152c] bg-[#f9d5e5] px-3.5 py-1 text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#23152c]">
+                      <span>✦</span>
+                      <span>Experiencia Profesional</span>
+                    </h3>
+                  </div>
+                  <div>
+                    <h3 class="inline-flex items-center gap-2 rounded-full border-2 border-[#23152c] bg-[#ece6ff] px-3.5 py-1 text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#23152c]">
+                      <span>♡</span>
+                      <span>Educación Académica</span>
+                    </h3>
+                  </div>
+                </div>
+
+                <!-- Filas emparejadas para mantener simetría entre experiencia y formación -->
+                <div class="space-y-5">
+                  {timelineRows.map((row) => (
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                      <article class="cute-card p-5 sm:p-6 2xl:p-7 h-full flex flex-col justify-between">
+                        <div>
+                          <span class="lg:hidden mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#23152c] bg-[#f9d5e5] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#23152c]">
+                            ✦ Experiencia Profesional
+                          </span>
+                          <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <h4 class="text-base sm:text-lg 2xl:text-xl font-black text-[#23152c]">
+                                {row.experiencia.titulo}
+                              </h4>
+                              <p class="mt-0.5 text-xs 2xl:text-sm font-extrabold text-[#5b4669]">
+                                {row.experiencia.subtitulo}
+                              </p>
+                            </div>
+                            <span class="cute-pill px-2.5 py-0.5 text-[11px] 2xl:text-xs font-extrabold bg-[#ece6ff] shrink-0">
+                              {row.experiencia.etiqueta}
+                            </span>
+                          </div>
+
+                          <ul class="mt-3.5 space-y-1.5 text-xs sm:text-sm 2xl:text-base leading-relaxed text-[#5b4669]">
+                            {row.experiencia.puntos.map((punto) => (
+                              <li class="flex items-start gap-2">
+                                <span class="text-[#23152c] font-black">•</span>
+                                <span>{punto}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </article>
+
+                      <article class="cute-card p-5 sm:p-6 2xl:p-7 h-full flex flex-col justify-between">
+                        <div>
+                          <span class="lg:hidden mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#23152c] bg-[#ece6ff] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#23152c]">
+                            ♡ Educación Académica
+                          </span>
+                          <h4 class="text-base sm:text-lg 2xl:text-xl font-black text-[#23152c]">
+                            {row.educacion.titulo}
+                          </h4>
+                          <p class="mt-0.5 text-xs 2xl:text-sm font-extrabold text-[#5b4669]">
+                            {row.educacion.subtitulo}
+                          </p>
+                          <p class="mt-3 text-xs sm:text-sm 2xl:text-base leading-relaxed text-[#5b4669]">
+                            {row.educacion.detalle}
+                          </p>
+                        </div>
+                      </article>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <!-- SECCIÓN: CAPACIDADES -->
+              <section x-show="activeFolder === 'desktop' && activeSection === 'capacidades'" x-cloak>
+                <div class="mb-6">
+                  <h2 class="text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                    Capacidades &amp; Herramientas del Sistema
+                  </h2>
+                </div>
+
+                <div class="space-y-5">
+                  {capabilityRows.map((row) => (
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                      <article class="cute-card p-5 sm:p-6 2xl:p-7 h-full flex flex-col justify-between">
+                        <div>
+                          <div class="flex items-center gap-2.5 mb-4">
+                            <span class={`inline-flex items-center justify-center rounded-xl border-2 border-[#23152c] px-2.5 py-1 text-xs 2xl:text-sm font-black text-[#23152c] ${row.left.badgeBg}`}>
+                              {row.left.icon}
+                            </span>
+                            <h3 class="text-base sm:text-lg 2xl:text-xl font-black text-[#23152c]">
+                              {row.left.title}
+                            </h3>
+                          </div>
+
+                          <div class="flex flex-wrap gap-2">
+                            {row.left.items.map((item) => (
+                              <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#fff7fa]">
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="cute-card p-5 sm:p-6 2xl:p-7 h-full flex flex-col justify-between">
+                        <div>
+                          <div class="flex items-center gap-2.5 mb-4">
+                            <span class={`inline-flex items-center justify-center rounded-xl border-2 border-[#23152c] px-2.5 py-1 text-xs 2xl:text-sm font-black text-[#23152c] ${row.right.badgeBg}`}>
+                              {row.right.icon}
+                            </span>
+                            <h3 class="text-base sm:text-lg 2xl:text-xl font-black text-[#23152c]">
+                              {row.right.title}
+                            </h3>
+                          </div>
+
+                          <div class="flex flex-wrap gap-2">
+                            {row.right.items.map((item) => (
+                              <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#fff7fa]">
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  ))}
+
+                  <!-- Tarjeta inferior con SSOO y sistemas operativos -->
+                  <article class="cute-card p-5 sm:p-6 2xl:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                      <div class="flex flex-wrap items-center gap-3">
+                        <span class="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#5b4669]">
+                          ✦ Otras herramientas:
+                        </span>
+                        <span class="cute-pill inline-flex items-center gap-1.5 px-3.5 py-1 text-xs 2xl:text-sm font-extrabold bg-[#f9d5e5]">
+                          <span>🔐</span>
+                          <span>{otherTools.auth}</span>
+                        </span>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-2">
+                        {otherTools.systems.map((sys) => (
+                          <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#ece6ff]">
+                            {sys}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <!-- SECCIÓN: CERTIFICACIONES -->
+              <section x-show="activeFolder === 'desktop' && activeSection === 'certificaciones'" x-cloak>
+                <div class="mb-4 flex items-center justify-between">
+                  <h2 class="text-xl sm:text-2xl 2xl:text-3xl font-black text-[#23152c]">
+                    ♡ Certificaciones &amp; Formación Destacada
+                  </h2>
+                </div>
+
+                <div class="cute-card p-6 sm:p-8 2xl:p-10">
+                  <div class="flex items-center gap-2.5 mb-5">
+                    <span class="inline-flex items-center justify-center rounded-xl border-2 border-[#23152c] bg-[#f9d5e5] px-2.5 py-1 text-sm 2xl:text-base font-black text-[#23152c]">
+                      🎓
+                    </span>
+                    <h3 class="text-base sm:text-lg 2xl:text-xl font-black text-[#23152c]">
+                      Certificaciones Oficiales del Ecosistema
+                    </h3>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+                    <ul class="space-y-3 text-xs sm:text-sm 2xl:text-base font-bold text-[#5b4669]">
+                      {certificationsLeft.map((cert) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="text-[#23152c] font-black">✦</span>
+                          <span>{cert}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <ul class="space-y-3 text-xs sm:text-sm 2xl:text-base font-bold text-[#5b4669]">
+                      {certificationsRight.map((cert) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="text-[#23152c] font-black">✦</span>
+                          <span>{cert}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SECCIÓN: PROYECTOS -->
+              <section x-show="activeFolder === 'desktop' && activeSection === 'proyectos'" x-cloak>
+                <div class="mb-5">
+                  <span class="text-[11px] 2xl:text-xs font-black uppercase tracking-widest text-[#5b4669]">
+                    ✦ Evolución de proyectos
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                    Del Software Móvil a la Automatización Cognitiva
+                  </h2>
+                </div>
+
+                <!-- Pestañas para alternar entre las fases del proyecto -->
+                <div class="mb-6 flex flex-wrap gap-2.5">
+                  {projectPhases.map((phase) => (
+                    <button
+                      type="button"
+                      @click={`activePhase = '${phase.id}'`}
+                      :class={`activePhase === '${phase.id}' ? 'bg-[#23152c] text-[#fff7fa] shadow-[3px_3px_0_#f48fb1]' : 'bg-[#fff7fa] text-[#23152c] hover:bg-[#f9d5e5]'`}
+                      class="rounded-xl border-2 border-[#23152c] px-3.5 py-2 2xl:px-4 2xl:py-2.5 text-xs 2xl:text-sm font-black transition cursor-pointer"
+                    >
+                      {phase.tabLabel}
+                    </button>
+                  ))}
+                </div>
+
+                <!-- Detalle de cada fase -->
+                {projectPhases.map((phase) => (
+                  <div x-show={`activePhase === '${phase.id}'`} x-cloak class="space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                      <!-- Descripción y stack -->
+                      <article class="cute-card p-5 sm:p-7 2xl:p-8 lg:col-span-7 flex flex-col justify-between">
+                        <div>
+                          <div class="flex flex-wrap gap-2 mb-3">
+                            {phase.badges.map((badge, idx) => (
+                              <span
+                                class={`cute-pill px-3 py-0.5 text-[11px] 2xl:text-xs font-extrabold ${idx % 2 === 0 ? 'bg-[#f9d5e5]' : 'bg-[#ece6ff]'}`}
+                              >
+                                {badge}
+                              </span>
+                            ))}
+                          </div>
+
+                          <h3 class="text-xl sm:text-2xl 2xl:text-3xl font-black text-[#23152c]">
+                            {phase.titulo}
+                          </h3>
+
+                          <p class="mt-3 text-xs sm:text-sm 2xl:text-base leading-relaxed text-[#5b4669]">
+                            {phase.descripcion}
+                          </p>
+
+                          <div class="mt-5 pt-4 border-t border-[#23152c]/15">
+                            <p class="text-[11px] 2xl:text-xs font-black uppercase tracking-wider text-[#5b4669] mb-2.5">
+                              ✦ Stack tecnológico
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                              {phase.stack.map((tech) => (
+                                <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#fff7fa]">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Tarjetas laterales de flujo y esquema -->
+                      <div class="lg:col-span-5 flex flex-col gap-5">
+                        <article class="cute-card p-5 sm:p-6 2xl:p-7 bg-[#f9d5e5]/45 flex-1">
+                          <span class="cute-pill inline-block px-3 py-0.5 text-[11px] 2xl:text-xs font-extrabold bg-[#ece6ff]">
+                            ✦ {phase.bloqueTitulo}
+                          </span>
+                          <p class="mt-3 text-xs sm:text-sm 2xl:text-base leading-relaxed text-[#5b4669]">
+                            {phase.bloqueTexto}
+                          </p>
+                        </article>
+
+                        <article class="cute-card p-5 sm:p-6 2xl:p-7 bg-[#ece6ff]/50">
+                          <span class="text-[11px] 2xl:text-xs font-black uppercase tracking-wider text-[#5b4669]">
+                            ♡ Esquema de funcionamiento
+                          </span>
+                          <p class="mt-2 text-sm 2xl:text-base font-black text-[#23152c]">
+                            {phase.resumenTitulo}
+                          </p>
+                          <p class="mt-1 text-xs 2xl:text-sm font-bold text-[#5b4669] break-words">
+                            {phase.resumenSub}
+                          </p>
+                          <p class="mt-3 pt-2.5 border-t border-[#23152c]/15 text-xs 2xl:text-sm text-[#5b4669]">
+                            {phase.resumenPie}
+                          </p>
+                        </article>
+                      </div>
+                    </div>
+
+                    <!-- Enlace directo al repositorio de GitHub de la fase -->
+                    {phase.repoUrl && (
+                      <div class="rounded-2xl border-2 border-[#23152c] bg-[#fff7fa] px-5 py-3.5 2xl:px-6 2xl:py-4 shadow-[3px_3px_0_#23152c] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm 2xl:text-base font-bold text-[#23152c]">
+                        <span>
+                          Si te interesa, te dejo el enlace al proyecto:{' '}
+                          <a
+                            href={phase.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-black underline decoration-[#f48fb1] decoration-2 underline-offset-4 hover:text-[#5b4669] break-all transition"
+                          >
+                            {phase.repoUrl}
+                          </a>
+                        </span>
+                        <a
+                          href={phase.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#23152c] bg-[#f9d5e5] px-3.5 py-1.5 text-xs font-black text-[#23152c] hover:bg-[#ece6ff] transition shrink-0"
+                        >
+                          <span>Ver en GitHub</span>
+                          <span>↗</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </section>
+
+              <!-- VISTA: DOCUMENTS -->
+              <section x-show="activeFolder === 'documents'" x-cloak class="space-y-6">
+                <div class="cute-card p-6 sm:p-8 2xl:p-10">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#ece6ff]">♡ Documents</span>
+                    <span class="text-xs 2xl:text-sm font-bold text-[#5b4669]">NataliaBlanco_CV.pdf</span>
+                  </div>
+
+                  <h2 class="text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                    Currículum Vitae &amp; Documentación
+                  </h2>
+                  <p class="mt-3 text-sm sm:text-base 2xl:text-lg leading-relaxed text-[#5b4669]">
+                    Descarga mi CV actualizado en formato PDF o consulta un resumen rápido de mi perfil híbrido entre desarrollo web y multiplataforma (DAM/DAW/Android), fundamentos de Ingeniería Informática (UCLM) y experiencia en Data &amp; IA (Inetum).
+                  </p>
+
+                  <div class="mt-6 rounded-2xl border-2 border-[#23152c] bg-[#f9d5e5]/55 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                      <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#23152c] bg-[#fff7fa] text-lg font-black text-[#23152c]">
+                        📄
+                      </span>
+                      <div>
+                        <p class="text-sm sm:text-base font-black text-[#23152c]">
+                          NataliaBlanco_CV.pdf
+                        </p>
+                        <p class="text-xs sm:text-sm font-bold text-[#5b4669]">
+                          Documento oficial · Formato PDF · Listo para descargar
+                        </p>
+                      </div>
+                    </div>
+
+                    <a
+                      href="/NataliaBlanco_CV.pdf"
+                      download="NataliaBlanco_CV.pdf"
+                      class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#23152c] bg-[#ece6ff] px-4 py-2.5 text-xs sm:text-sm font-black text-[#23152c] shadow-[3px_3px_0_#23152c] hover:-translate-y-0.5 hover:bg-[#fff7fa] transition shrink-0"
+                    >
+                      <span>↓</span>
+                      <span>Descargar CV (PDF)</span>
+                    </a>
+                  </div>
+
+                  <div class="mt-6 pt-5 border-t-2 border-[#23152c]/15 flex flex-wrap gap-2.5">
+                    <button
+                      type="button"
+                      @click="openSection('sobre-mi')"
+                      class="rounded-full border-2 border-[#23152c] bg-[#f9d5e5] px-4 py-1.5 text-xs 2xl:text-sm font-extrabold text-[#23152c] hover:-translate-y-0.5 transition cursor-pointer"
+                    >
+                      Ver Sobre mí →
+                    </button>
+                    <button
+                      type="button"
+                      @click="openSection('trayectoria')"
+                      class="rounded-full border-2 border-[#23152c] bg-[#ece6ff] px-4 py-1.5 text-xs 2xl:text-sm font-extrabold text-[#23152c] hover:-translate-y-0.5 transition cursor-pointer"
+                    >
+                      Ver Trayectoria →
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- VISTA: PICTURES -->
+              <section x-show="activeFolder === 'pictures'" x-cloak class="space-y-6">
+                <div>
+                  <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#f9d5e5]">✧ Pictures</span>
+                  <h2 class="mt-3 text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                    Capturas por Proyecto &amp; Identidad Visual
+                  </h2>
+                  <p class="mt-1.5 text-xs sm:text-sm 2xl:text-base text-[#5b4669]">
+                    Paleta del sistema y selección de proyecto para alternar información e imágenes sin saturar la vista.
+                  </p>
+                </div>
+
+                <!-- 1. Paleta del sistema -->
+                <div class="cute-card p-5 sm:p-6 2xl:p-7">
+                  <p class="text-xs 2xl:text-sm font-black uppercase tracking-wider text-[#5b4669] mb-3.5">
+                    ✦ Paleta del sistema
+                  </p>
+                  <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    {aestheticSwatches.map((swatch) => (
+                      <div class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] p-2.5 flex items-center gap-2.5">
+                        <span class={`h-7 w-7 shrink-0 rounded-lg border-2 border-[#23152c] ${swatch.bg}`}></span>
+                        <div class="min-w-0">
+                          <p class="text-xs font-black text-[#23152c] truncate">{swatch.name}</p>
+                          <p class="text-[11px] font-bold text-[#5b4669]">{swatch.hex}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- 2. Selector de proyectos para cambiar las capturas mostradas -->
+                <div class="flex flex-wrap gap-2.5">
+                  {projectPhases.map((phase) => (
+                    <button
+                      type="button"
+                      @click={`activePhase = '${phase.id}'`}
+                      :class={`activePhase === '${phase.id}' ? 'bg-[#23152c] text-[#fff7fa] shadow-[3px_3px_0_#f48fb1]' : 'bg-[#fff7fa] text-[#23152c] hover:bg-[#f9d5e5]'`}
+                      class="rounded-xl border-2 border-[#23152c] px-3.5 py-2 2xl:px-4 2xl:py-2.5 text-xs 2xl:text-sm font-black transition cursor-pointer"
+                    >
+                      {phase.tabLabel}
+                    </button>
+                  ))}
+                </div>
+
+                <!-- 3. Contenido dinámico de capturas y enlace al repositorio por fase -->
+                {projectPhases.map((phase) => (
+                  <div x-show={`activePhase === '${phase.id}'`} x-cloak class="cute-card p-5 sm:p-6 2xl:p-7 space-y-6">
+                    <div>
+                      <div class="rounded-xl border-2 border-[#23152c] bg-[#f9d5e5]/65 px-4 py-3 text-center">
+                        <p class="text-xs sm:text-sm font-black uppercase tracking-wider text-[#23152c]">
+                          {phase.tabLabel}
+                        </p>
+                        <p class="mt-0.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-[#5b4669]">
+                          {phase.resumenTitulo}
+                        </p>
+                      </div>
+
+                      <div class="mt-4">
+                        <h3 class="text-lg sm:text-xl 2xl:text-2xl font-black text-[#23152c]">
+                          {phase.titulo}
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm 2xl:text-base leading-relaxed text-[#5b4669]">
+                          {phase.resumenBreve}
+                        </p>
+                      </div>
+
+                      <div class="mt-4">
+                        <button
+                          type="button"
+                          @click={`activePhase = '${phase.id}'; openSection('proyectos')`}
+                          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-[#23152c] underline decoration-[#f48fb1] decoration-2 underline-offset-4 hover:opacity-80 cursor-pointer"
+                        >
+                          <span>Ver detalle en Proyectos</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="pt-5 border-t-2 border-[#23152c]/15 space-y-5">
+                      <div>
+                        <span class="cute-pill inline-block px-3 py-0.5 text-[11px] 2xl:text-xs font-extrabold bg-[#ece6ff]">
+                          ✦ {phase.galleryBadge}
+                        </span>
+                        <h3 class="mt-2 text-lg sm:text-xl 2xl:text-2xl font-black text-[#23152c]">
+                          {phase.galleryTitle}
+                        </h3>
+                      </div>
+
+                      {phase.gallery.length > 0 ? (
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                          {phase.gallery.map((fig) => (
+                            <figure class="rounded-2xl border-2 border-[#23152c] bg-[#fff7fa] p-3 shadow-[3px_3px_0_#23152c] flex flex-col justify-between">
+                              <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                  <span class="cute-pill px-2.5 py-0.5 text-[11px] font-black bg-[#ece6ff]">
+                                    {fig.label}
+                                  </span>
+                                  <span class="text-xs font-black text-[#23152c]">
+                                    {fig.title}
+                                  </span>
+                                </div>
+                                <div class="overflow-hidden rounded-xl border-2 border-[#23152c] bg-[#f6f0f8]">
+                                  <img
+                                    src={fig.src}
+                                    alt={`${fig.label} - ${fig.title}: ${fig.caption}`}
+                                    loading="lazy"
+                                    class="w-full h-auto object-cover block"
+                                  />
+                                </div>
+                              </div>
+                              <figcaption class="mt-2.5 text-xs text-[#5b4669] leading-snug">
+                                {fig.caption}
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      ) : (
+                        <div class="rounded-2xl border-2 border-[#23152c] bg-[#fff7fa] p-5 text-center space-y-2">
+                          <p class="text-xs sm:text-sm font-black text-[#23152c]">
+                            Aún no se han añadido capturas para esta fase.
+                          </p>
+                          <p class="text-xs text-[#5b4669]">
+                            Cuando tengas las imágenes listas, podremos incorporarlas aquí con este mismo formato.
+                          </p>
+                        </div>
+                      )}
+
+                      {phase.repoUrl && (
+                        <div class="rounded-2xl border-2 border-[#23152c] bg-[#fff7fa] px-4 py-3 shadow-[3px_3px_0_#23152c] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#23152c]">
+                          <span>
+                            Si te interesa, te dejo el enlace al proyecto:{' '}
+                            <a
+                              href={phase.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="font-black underline decoration-[#f48fb1] decoration-2 underline-offset-4 hover:text-[#5b4669] break-all transition"
+                            >
+                              {phase.repoUrl}
+                            </a>
+                          </span>
+                          <a
+                            href={phase.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#23152c] bg-[#f9d5e5] px-3.5 py-1.5 text-xs font-black text-[#23152c] hover:bg-[#ece6ff] transition shrink-0"
+                          >
+                            <span>Repositorio {phase.id === 'fase-03' ? 'Equilibrio' : phase.id === 'fase-02' ? 'AutoZenWeb' : 'AutoZen'}</span>
+                            <span>↗</span>
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </section>
+
+              <!-- VISTA: DOWNLOADS -->
+              <section x-show="activeFolder === 'downloads'" x-cloak class="space-y-6">
+                <div class="cute-card p-6 sm:p-8 2xl:p-10">
+                  <span class="cute-pill px-3 py-1 text-xs 2xl:text-sm font-extrabold bg-[#ece6ff]">↓ Downloads</span>
+                  <h2 class="mt-3 text-2xl sm:text-3xl 2xl:text-4xl font-black text-[#23152c]">
+                    Descargas &amp; Accesos Rápidos
+                  </h2>
+                  <p class="mt-2 text-sm sm:text-base 2xl:text-lg text-[#5b4669]">
+                    Obtén mi currículum directamente, salta a mis perfiles externos o abre cualquier sección del escritorio:
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap gap-3">
+                    <a
+                      href="/NataliaBlanco_CV.pdf"
+                      download="NataliaBlanco_CV.pdf"
+                      class="inline-flex items-center gap-2 rounded-xl border-2 border-[#23152c] bg-[#f9d5e5] px-4 py-2 text-xs sm:text-sm font-black text-[#23152c] shadow-[3px_3px_0_#23152c] hover:-translate-y-0.5 transition"
+                    >
+                      <span>↓</span>
+                      <span>Descargar NataliaBlanco_CV.pdf</span>
+                    </a>
+
+                    {socialLinks.map((social) => (
+                      <a
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={`inline-flex items-center gap-2 rounded-xl border-2 border-[#23152c] px-4 py-2 text-xs sm:text-sm font-black text-[#23152c] shadow-[3px_3px_0_#23152c] hover:-translate-y-0.5 transition ${social.bgClass}`}
+                      >
+                        <span>{social.icon}</span>
+                        <span>{social.name}</span>
+                        <span>↗</span>
+                      </a>
+                    ))}
+                  </div>
+
+                  <div class="mt-7 pt-5 border-t-2 border-[#23152c]/15">
+                    <p class="text-xs font-black uppercase tracking-wider text-[#5b4669] mb-3">
+                      ✦ Secciones de Desktop
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                      {desktopFolders.map((sec) => (
+                        <button
+                          type="button"
+                          @click={`openSection('${sec.id}')`}
+                          class="rounded-xl border-2 border-[#23152c] bg-[#fff7fa] px-4 py-2 text-xs 2xl:text-sm font-extrabold text-[#23152c] hover:bg-[#f9d5e5] transition cursor-pointer"
+                        >
+                          ✧ {sec.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Pie de la ventana -->
+            <footer class="mt-8 shrink-0 rounded-2xl border-2 border-[#23152c] bg-[#f9d5e5]/70 px-5 py-3.5 2xl:px-6 2xl:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm 2xl:text-base font-bold text-[#23152c]">
+              <span>✦ Full-Stack Developer ✦</span>
+            </footer>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
 </html>
